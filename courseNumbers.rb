@@ -9,7 +9,7 @@ end
 
 module CourseNumbers
   CANVAS_BASE_URL = 'https://osu.instructure.com/api/v1'
-  PER_PAGE        = 100
+  PER_PAGE        = 50
 
   class << self
     def fetch_all(enrollment_state: 'active')
