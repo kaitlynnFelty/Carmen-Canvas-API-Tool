@@ -3,6 +3,7 @@ require 'dotenv/load'
 require 'json'
 require 'date'
 
+#  CARMENAPI fetch and display course titles.
 class CarmenAPI
   BASE_URL = "https://osu.instructure.com/api/v1"
 
@@ -11,6 +12,7 @@ class CarmenAPI
     raise "Missing CARMEN_API_TOKEN in .env file" unless @token
   end
 
+  # fetch and display course titles
   def list_course_titles
     response = HTTPX.get(
       "#{BASE_URL}/courses?per_page=100",
@@ -22,8 +24,10 @@ class CarmenAPI
       return
     end
 
+    # parse JSON response
     course_titles = JSON.parse(response.to_s)
 
+    # display course titles
     puts "\n enrolled courses:"
     course_titles.each_with_index do |course, index|
       next unless course['name']
