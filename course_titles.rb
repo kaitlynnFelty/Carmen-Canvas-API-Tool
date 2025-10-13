@@ -27,11 +27,15 @@ class CarmenAPI
     # parse JSON response
     course_titles = JSON.parse(response.to_s)
 
-    # display course titles
-    puts "\n enrolled courses:"
+    # display clean course titles
+    puts "\nenrolled courses:"
     course_titles.each_with_index do |course, index|
       next unless course['name']
-      puts "#{index + 1}. #{course['name']} (#{course['course_code']})"
+      # remove semester prefix like AU23, SP25 at the start
+      clean_name = course['name'].gsub(/^(AU|SP)\d{2}\s*/, '')
+      # remove everything in parentheses
+      clean_name = clean_name.gsub(/\s*\(.*?\)/, '').strip
+      puts "#{index + 1}. #{clean_name}"
     end
   end
   
