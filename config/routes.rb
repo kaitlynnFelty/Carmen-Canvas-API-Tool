@@ -1,0 +1,1 @@
+get '/all_courses', to: 'courses#all_courses'
