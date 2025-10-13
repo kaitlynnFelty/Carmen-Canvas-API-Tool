@@ -15,9 +15,9 @@ class CarmenAPI
   def semesters_of_enrollment
     #make the HTTP GET request (like dad joke class example)
     response = HTTPX.get(
-  "#{BASE_URL}/courses?per_page=100",
-  headers: { "Authorization" => "Bearer #{@token}" }
-)
+      "#{BASE_URL}/courses?per_page=100",
+      headers: { "Authorization" => "Bearer #{@token}" }
+    )
 
     #response body is often in JSON so need to parse it
     courses = JSON.parse(response.to_s)

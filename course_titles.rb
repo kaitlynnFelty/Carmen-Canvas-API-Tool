@@ -34,6 +34,7 @@ class CarmenAPI
       puts "#{index + 1}. #{course['name']} (#{course['course_code']})"
     end
   end
+  
 end
 
 
