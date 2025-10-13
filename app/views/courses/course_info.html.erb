@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Courses</title>
+  <title>All Courses Taken</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -44,11 +44,10 @@
 </head>
 <body>
   <header>
-    <h1>All Courses</h1>
+    <h1>All Courses Taken</h1>
   </header>
   <div class="container">
     <div class="course-list" id="course-list">
-      <h2>Course Titles</h2>
       <ul id="courses"></ul>
     </div>
   </div>
@@ -56,24 +55,38 @@
     // Fetch and display all courses
     async function fetchAllCourses() {
       try {
+        console.log('Fetching courses from the backend...'); // Debugging: Log when the fetch starts
+
         // Fetch all courses from the Rails backend
-        const response = await fetch('http://localhost:3000/all_courses');
+        const response = await fetch('http://[::1]:3000/all_courses');
+        console.log('Response received:', response); // Debugging: Log the raw response object
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`); // Debugging: Log HTTP errors
+        }
+
         const data = await response.json();
+        console.log('Parsed JSON data:', data); // Debugging: Log the parsed JSON data
+
         const courses = data.courses;
+        console.log('Courses array:', courses); // Debugging: Log the courses array
 
         // Populate the course list in the UI
         const coursesList = document.getElementById('courses');
         coursesList.innerHTML = ''; 
 
         courses.forEach(course => {
+          console.log('Processing course:', course); // Debugging: Log each course being processed
           const li = document.createElement('li');
           li.innerHTML = `
-            <p><strong>Title:</strong> ${course.title}</p>
+            <p><strong>Course:</strong> ${course.title}</p>
+            <p><strong>Number:</strong> ${course.course_number}</p>
+            <p><strong>Semester:</strong> ${course.semester}</p>
           `;
           coursesList.appendChild(li);
         });
       } catch (error) {
-        console.error('Error fetching courses:', error);
+        console.error('Error fetching courses:', error); // Debugging: Log any errors that occur
         alert('Failed to fetch courses. Please try again later.');
       }
     }

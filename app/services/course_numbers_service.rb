@@ -3,7 +3,7 @@ require 'dotenv/load'
 require 'json'
 
 # Display course numbers from API
-class CarmenAPI
+class CourseNumbersService
   BASE_URL = "https://osu.instructure.com/api/v1"
   REGEX = /\b([A-Z]{2,6})[\s\-]*(\d{3,4}(?:\.\d{1,2})?[A-Z]?)\b/
 
@@ -21,29 +21,31 @@ class CarmenAPI
 
     unless response.status == 200
       puts "Error: #{response.status}"
-      return
+      return []
     end
 
     courses = JSON.parse(response.to_s)
     result = []
 
-    puts "\nCourse Numbers:\n"
     courses.each_with_index do |course, index|
       code = course['course_code'] || ""
       name = course['name'] || ""
+
+      # Try to match the course number using REGEX
       match = (code.upcase.match(REGEX) || name.upcase.match(REGEX))
-      next unless match
 
-      number = "#{match[1]} #{match[2]}"
+      if match
+        # If a match is found, use the matched course number
+        number = "#{match[1]} #{match[2]}"
+      else
+        # If no match is found, use a fallback value
+        number = code.empty? ? "UNKNOWN" : code
+      end
+
+      # Add the course to the result
       result << { id: course['id'], course_number: number }
-
-      puts "#{index + 1}. #{number} (Course ID: #{course['id']})"
     end
 
-    # Return data so you can also write JSON for your HTML frontend
     result
   end
 end
-
-api = CarmenAPI.new
-api.list_course_numbers
