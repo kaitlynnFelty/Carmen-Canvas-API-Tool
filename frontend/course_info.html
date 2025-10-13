@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Information</title>
+  <title>All Courses</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -20,102 +20,66 @@
     .container {
       padding: 2rem;
     }
-    .form-group {
-      margin-bottom: 1rem;
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-    .form-group select, .form-group button {
-      padding: 0.5rem;
-      font-size: 1rem;
-      width: 100%;
-    }
-    .course-info {
+    .course-list {
       margin-top: 2rem;
       padding: 1rem;
       background: white;
       border-radius: 5px;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
-    .course-info h2 {
+    .course-list h2 {
       margin-top: 0;
     }
-    .assignments {
-      margin-top: 1rem;
+    .course-list ul {
+      list-style: none;
+      padding: 0;
     }
-    .assignments ul {
-      padding-left: 1.5rem;
+    .course-list li {
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Course Information</h1>
+    <h1>All Courses</h1>
   </header>
   <div class="container">
-    <div class="form-group">
-      <label for="class-select">Select Class:</label>
-      <select id="class-select">
-        <option value="">-- Select a Class --</option>
-        <option value="101">Class 1</option>
-        <option value="102">Class 2</option>
-        <option value="103">Class 3</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <button id="get-info">Get Course Information</button>
-    </div>
-    <div class="course-info" id="course-info" style="display: none;">
-      <h2>Course Information</h2>
-      <p><strong>Course Number:</strong> <span id="course-number"></span></p>
-      <p><strong>Title:</strong> <span id="course-title"></span></p>
-      <p><strong>Semester of Enrollment:</strong> <span id="semester"></span></p>
-      <div class="assignments">
-        <h3>Assignments</h3>
-        <ul id="assignments-list"></ul>
-      </div>
+    <div class="course-list" id="course-list">
+      <h2>Course Titles</h2>
+      <ul id="courses"></ul>
     </div>
   </div>
   <script>
-    document.getElementById('get-info').addEventListener('click', async () => {
-      const classId = document.getElementById('class-select').value;
-
-      if (!classId) {
-        alert('Please select a class.');
-        return;
-      }
-
+    // Fetch and display all courses
+    async function fetchAllCourses() {
       try {
-        // get course information from backend functions
-        const courseNumber = null
-        const title = null 
-        const semester = null
-        const assignments = null
+        // Fetch all courses from the Rails backend
+        const response = await fetch('http://localhost:3000/all_courses');
+        const data = await response.json();
+        const courses = data.courses;
 
-        // Populate the course info in the UI
-        document.getElementById('course-number').textContent = courseNumber;
-        document.getElementById('course-title').textContent = title;
-        document.getElementById('semester').textContent = semester;
+        // Populate the course list in the UI
+        const coursesList = document.getElementById('courses');
+        coursesList.innerHTML = ''; 
 
-        // Populate assignments
-        const assignmentsList = document.getElementById('assignments-list');
-        assignmentsList.innerHTML = '';
-        assignments.forEach(assignment => {
+        courses.forEach(course => {
           const li = document.createElement('li');
-          li.textContent = assignment;
-          assignmentsList.appendChild(li);
+          li.innerHTML = `
+            <p><strong>Title:</strong> ${course.title}</p>
+          `;
+          coursesList.appendChild(li);
         });
-
-        // Show the course info section
-        document.getElementById('course-info').style.display = 'block';
-
       } catch (error) {
-        console.error('Error getting course information:', error);
-        alert('Failed to get course information. Please try again later.');
+        console.error('Error fetching courses:', error);
+        alert('Failed to fetch courses. Please try again later.');
       }
-    });
+    }
+
+    // Call the function to fetch and display all courses
+    fetchAllCourses();
   </script>
 </body>
 </html>

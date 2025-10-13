@@ -9,7 +9,7 @@ class CarmenAPI
 
   def initialize
     #loads private API key from .env file
-    @token = ENV['CANVAS_TOKEN']
+    @token = ENV['CARMEN_API_TOKEN']
   end
  
   def semesters_of_enrollment
